@@ -30,6 +30,18 @@
     <title>Sreerag Sasikumar — Cloud & Infrastructure Engineer</title>
   </head>
   <body>
+    <!--
+      Static copy of the contact form so Netlify can detect it at deploy time.
+      The real form is rendered by React; this one is hidden and never submitted.
+    -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="subject" />
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

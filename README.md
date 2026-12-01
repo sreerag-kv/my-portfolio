@@ -40,6 +40,17 @@ npm start
 
 The site and API are then served together at <http://localhost:5000>.
 
+## Deploy to Netlify
+
+The repo is ready for Netlify: `netlify.toml` sets the build command (`npm run build`), publish directory (`dist`), Node 22 and the SPA fallback.
+
+1. In Netlify, choose **Add new site → Import an existing project → GitHub** and pick this repo.
+2. Keep the detected settings (`npm run build`, publish `dist`) and click **Deploy**.
+3. On Netlify, the contact form uses **Netlify Forms** instead of the Express API. The build sets `VITE_NETLIFY_FORMS=true`, which makes the form post to Netlify and store submissions under **Site → Forms**.
+4. Optional: enable an email notification under **Site configuration → Forms → Form notifications**.
+
+Every push to `main` triggers a new deploy. The Express server is not used on Netlify; it only powers local development and the standalone `npm start` deployment.
+
 ## Environment variables
 
 Copy `.env.example` to `.env`. Email notifications are optional — the contact form still stores messages locally if SMTP is not configured.

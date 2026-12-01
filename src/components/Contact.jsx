@@ -7,6 +7,10 @@ import SectionHeading from './SectionHeading.jsx'
 
 const emptyForm = { name: '', email: '', subject: '', message: '' }
 
+// Netlify builds set this flag, so the form posts to Netlify Forms there.
+// Locally and on the Express server it keeps using /api/contact.
+const useNetlifyForms = import.meta.env.VITE_NETLIFY_FORMS === 'true'
+
 const contactMethods = [
   { icon: Mail, label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
   { icon: Phone, label: 'Phone', value: profile.phone, href: `tel:${profile.phoneHref}` },
@@ -42,14 +46,34 @@ export default function Contact() {
     setStatus('loading')
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      })
-      const data = await response.json().catch(() => ({}))
+      let response
+
+      if (useNetlifyForms) {
+        // Netlify Forms stores submissions in the Netlify dashboard.
+        const body = new URLSearchParams({
+          'form-name': 'contact',
+          'bot-field': '',
+          name: form.name,
+          email: form.email,
+          subject: form.subject,
+          message: form.message,
+        })
+
+        response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+        })
+      } else {
+        response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(form),
+        })
+      }
 
       if (!response.ok) {
+        const data = await response.json().catch(() => ({}))
         throw new Error(data.error || 'Something went wrong. Please try again.')
       }
 
@@ -140,7 +164,18 @@ export default function Contact() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <form onSubmit={submit} className="card-base overflow-hidden p-6 sm:p-8" noValidate>
+            <form
+              name="contact"
+              onSubmit={submit}
+              className="card-base overflow-hidden p-6 sm:p-8"
+              noValidate
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <p className="hidden">
+                <label>
+                  Don&apos;t fill this out: <input name="bot-field" />
+                </label>
+              </p>
               <div className="mb-7 flex items-center justify-between gap-4 border-b border-white/[0.07] pb-6">
                 <div>
                   <h3 className="text-xl font-semibold text-white">Send a message</h3>
