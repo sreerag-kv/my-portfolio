@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070A12"/>
+      <stop offset="1" stop-color="#0D1426"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#8FA6CC" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4F8CFF"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#161D31"/>
+      <stop offset="1" stop-color="#0A0E1A"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#4F8CFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#4F8CFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <ellipse cx="600" cy="330" rx="440" ry="270" fill="url(#halo)"/>
+
+  <g stroke="#4F8CFF" stroke-opacity="0.22" stroke-width="2" fill="none">
+    <path d="M30 76 V30 H76"/><path d="M1170 76 V30 H1124"/>
+    <path d="M30 600 V646 H76"/><path d="M1170 600 V646 H1124"/>
+  </g>
+  <text x="60" y="112" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#7AA8FF" letter-spacing="3">CLUSTER / QUORUM / HEARTBEAT</text>
+
+  <path d="M370 296 C 490 190, 710 190, 830 296" fill="none" stroke="#7AA8FF" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="7 9"/>
+  <g fill="none" stroke="url(#blue)" stroke-width="2.5" filter="url(#glow)">
+    <path d="M370 344 H548"/>
+    <path d="M652 344 H830"/>
+  </g>
+  <circle r="5" fill="#22D3EE" filter="url(#glow)">
+    <animateMotion dur="3.2s" repeatCount="indefinite" path="M370 344 H830"/>
+  </circle>
+
+  <g>
+    <rect x="120" y="228" width="250" height="260" rx="18" fill="url(#panel)" stroke="#4F8CFF" stroke-opacity="0.38" stroke-width="1.5"/>
+    <path d="M138 228 h214 a18 18 0 0 1 18 18 v20 H120 v-20 a18 18 0 0 1 18 -18 z" fill="#4F8CFF" fill-opacity="0.10"/>
+    <text x="142" y="263" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#7AA8FF" letter-spacing="2">NODE 01 · ACTIVE</text>
+    <circle cx="350" cy="258" r="5" fill="#34D399"/>
+    <g fill="#0B0F1B" stroke="#ffffff" stroke-opacity="0.07">
+      <rect x="142" y="290" width="206" height="42" rx="8"/>
+      <rect x="142" y="342" width="206" height="42" rx="8"/>
+      <rect x="142" y="394" width="206" height="42" rx="8"/>
+      <rect x="142" y="446" width="206" height="24" rx="8"/>
+    </g>
+    <g stroke="#4F8CFF" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round">
+      <path d="M158 311 H240"/><path d="M158 363 H218"/><path d="M158 415 H248"/><path d="M158 458 H198"/>
+    </g>
+    <g fill="#22D3EE" fill-opacity="0.75">
+      <circle cx="330" cy="311" r="3"/><circle cx="330" cy="363" r="3"/><circle cx="330" cy="415" r="3"/>
+    </g>
+  </g>
+
+  <g>
+    <rect x="830" y="228" width="250" height="260" rx="18" fill="url(#panel)" stroke="#22D3EE" stroke-opacity="0.30" stroke-width="1.5"/>
+    <path d="M848 228 h214 a18 18 0 0 1 18 18 v20 H830 v-20 a18 18 0 0 1 18 -18 z" fill="#22D3EE" fill-opacity="0.08"/>
+    <text x="852" y="263" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#67E8F9" letter-spacing="2">NODE 02 · STANDBY</text>
+    <circle cx="1060" cy="258" r="5" fill="#FBBF24"/>
+    <g fill="#0B0F1B" stroke="#ffffff" stroke-opacity="0.07">
+      <rect x="852" y="290" width="206" height="42" rx="8"/>
+      <rect x="852" y="342" width="206" height="42" rx="8"/>
+      <rect x="852" y="394" width="206" height="42" rx="8"/>
+      <rect x="852" y="446" width="206" height="24" rx="8"/>
+    </g>
+    <g stroke="#22D3EE" stroke-opacity="0.38" stroke-width="2" stroke-linecap="round">
+      <path d="M868 311 H950"/><path d="M868 363 H928"/><path d="M868 415 H958"/><path d="M868 458 H908"/>
+    </g>
+    <g fill="#4F8CFF" fill-opacity="0.7">
+      <circle cx="1040" cy="311" r="3"/><circle cx="1040" cy="363" r="3"/><circle cx="1040" cy="415" r="3"/>
+    </g>
+  </g>
+
+  <g filter="url(#glow)">
+    <path d="M600 284 L652 314 L652 374 L600 404 L548 374 L548 314 Z" fill="#111A2E" stroke="url(#blue)" stroke-width="2"/>
+    <path d="M600 308 L630 325 L630 363 L600 380 L570 363 L570 325 Z" fill="#4F8CFF" fill-opacity="0.16"/>
+    <circle cx="600" cy="344" r="9" fill="#22D3EE"/>
+  </g>
+  <text x="600" y="438" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#8A97AE" letter-spacing="3">QUORUM</text>
+
+  <g>
+    <rect x="120" y="536" width="960" height="64" rx="14" fill="#0B0F1B" stroke="#ffffff" stroke-opacity="0.07"/>
+    <text x="146" y="574" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#8A97AE" letter-spacing="2">VALIDATION</text>
+    <text x="268" y="574" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#34D399">PASSED</text>
+    <text x="410" y="574" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#8A97AE" letter-spacing="2">FAILOVER TEST</text>
+    <text x="556" y="574" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#34D399">PASSED</text>
+    <text x="760" y="574" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#8A97AE" letter-spacing="2">NODES ONLINE</text>
+    <text x="936" y="574" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#7AA8FF">02 / 02</text>
+  </g>
+</svg>

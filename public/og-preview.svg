@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070A12"/>
+      <stop offset="0.55" stop-color="#0B1120"/>
+      <stop offset="1" stop-color="#100D22"/>
+    </linearGradient>
+    <radialGradient id="orb1"><stop offset="0" stop-color="#4F8CFF" stop-opacity="0.40"/><stop offset="1" stop-color="#4F8CFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="orb2"><stop offset="0" stop-color="#7C5CFF" stop-opacity="0.36"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="orb3"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.26"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F8CFF"/><stop offset="1" stop-color="#7C5CFF"/>
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#9FB3D9" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="270" cy="180" r="330" fill="url(#orb1)"/>
+  <circle cx="930" cy="420" r="330" fill="url(#orb2)"/>
+  <circle cx="720" cy="130" r="230" fill="url(#orb3)"/>
+
+  <g stroke="#7AA8FF" stroke-opacity="0.22" stroke-width="1.5" fill="none">
+    <path d="M150 470 L340 330 L560 400 L780 250 L1000 350"/>
+    <path d="M150 470 L360 520 L560 400 L820 500 L1050 420"/>
+    <path d="M340 330 L470 150 L780 250"/>
+    <path d="M780 250 L980 140"/>
+    <path d="M560 400 L660 560"/>
+  </g>
+
+  <g filter="url(#glow)">
+    <circle cx="150" cy="470" r="6" fill="#4F8CFF"/>
+    <circle cx="340" cy="330" r="8" fill="#22D3EE"/>
+    <circle cx="560" cy="400" r="11" fill="#7C5CFF"/>
+    <circle cx="780" cy="250" r="8" fill="#4F8CFF"/>
+    <circle cx="1000" cy="350" r="6" fill="#22D3EE"/>
+    <circle cx="360" cy="520" r="5" fill="#7C5CFF"/>
+    <circle cx="820" cy="500" r="5" fill="#4F8CFF"/>
+    <circle cx="470" cy="150" r="5" fill="#22D3EE"/>
+    <circle cx="980" cy="140" r="5" fill="#7C5CFF"/>
+    <circle cx="660" cy="560" r="5" fill="#4F8CFF"/>
+  </g>
+
+  <g filter="url(#glow)">
+    <path d="M600 232 L692 283 L692 385 L600 436 L508 385 L508 283 Z" fill="#0E1526" stroke="url(#mark)" stroke-width="3"/>
+    <path d="M600 268 L660 303 L660 365 L600 400 L540 365 L540 303 Z" fill="url(#mark)" fill-opacity="0.16"/>
+    <path d="M572 354 V288 L628 354 V288" fill="none" stroke="#E6EDF7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g stroke="#7C5CFF" stroke-opacity="0.25" stroke-width="2" fill="none">
+    <path d="M40 90 V40 H90"/><path d="M1160 90 V40 H1110"/>
+    <path d="M40 540 V590 H90"/><path d="M1160 540 V590 H1110"/>
+  </g>
+</svg>
